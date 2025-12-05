@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>中国历代度量衡简明换算</title>
+    <!-- 引入 Tailwind CSS 进行快速样式构建 -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- 引入 Google Fonts Noto Serif SC 营造古风 -->
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;700&display=swap" rel="stylesheet">
+    
+    <style>
+        body {
+            font-family: 'Noto Serif SC', serif;
+            background-color: #fdfbf7; /* 宣纸白 */
+            color: #2c2c2c; /* 墨色 */
+        }
+        .chinese-border {
+            border: 2px solid #2c2c2c;
+            position: relative;
+        }
+        .chinese-border::after {
+            content: '';
+            position: absolute;
+            top: 4px;
+            left: 4px;
+            right: -6px;
+            bottom: -6px;
+            border: 2px solid #8b0000; /* 这里的红是朱砂红 */
+            z-index: -1;
+        }
+        .input-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: #555;
+            font-size: 0.9rem;
+        }
+        select, input {
+            width: 100%;
+            padding: 0.5rem;
+            background-color: #fff;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            outline: none;
+            transition: border-color 0.3s;
+        }
+        select:focus-visible, input:focus-visible {
+            border-color: #8b0000;
+        }
+        .btn-convert {
+            background-color: #8b0000;
+            color: #fff;
+            transition: background-color 0.3s;
+        }
+        .btn-convert:hover {
+            background-color: #a51b1b;
+        }
+        /* 隐藏输入框的小箭头 */
+        input::-webkit-outer-spin-button,
+        input::-webkit-inner-spin-button {
+            -webkit-appearance: none;
+            margin: 0;
+        }
+        
+        /* 语言选择器样式微调 */
+        .lang-select {
+            appearance: none;
+            background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+            background-repeat: no-repeat;
+            background-position: right 0.5rem center;
+            background-size: 1em;
+            padding-right: 2rem;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex items-center justify-center p-4">
+
+    <div class="max-w-3xl w-full bg-white p-8 chinese-border shadow-lg">
+        <h1 id="ui-title" class="text-3xl font-bold text-center mb-2 tracking-widest text-red-900">历代度量衡</h1>
+        <p id="ui-subtitle" class="text-center text-gray-500 text-sm mb-8">古今尺寸 · 一键通晓</p>
+
+        <!-- 顶部控制栏：分类 + 语言 -->
+        <div class="mb-8 flex flex-col md:flex-row justify-between items-center gap-4">
+            <!-- 分类按钮 -->
+            <div class="inline-flex rounded-md shadow-sm" role="group">
+                <button type="button" onclick="setCategory('length')" id="btn-length" class="px-6 py-2 text-sm font-medium bg-red-900 text-white border border-gray-200 rounded-l-lg hover:bg-red-800 focus:z-10 focus:outline-none focus-visible:ring-2 focus-visible:ring-red-700">
+                    长度
+                </button>
+                <button type="button" onclick="setCategory('volume')" id="btn-volume" class="px-6 py-2 text-sm font-medium bg-white text-gray-900 border-t border-b border-gray-200 hover:bg-gray-100 hover:text-red-700 focus:z-10 focus:outline-none focus-visible:ring-2 focus-visible:ring-red-700">
+                    容量
+                </button>
+                <button type="button" onclick="setCategory('weight')" id="btn-weight" class="px-6 py-2 text-sm font-medium bg-white text-gray-900 border border-gray-200 rounded-r-lg hover:bg-gray-100 hover:text-red-700 focus:z-10 focus:outline-none focus-visible:ring-2 focus-visible:ring-red-700">
+                    重量
+                </button>
+            </div>
+
+            <!-- 语言选择 -->
+            <div class="w-full md:w-auto">
+                <div class="inline-flex rounded-md shadow-sm" role="group">
+                    <button type="button" onclick="changeLanguage('sc')" id="btn-sc" class="px-4 py-2 text-sm font-medium bg-red-900 text-white border border-gray-200 rounded-l-lg hover:bg-red-800 focus:z-10 focus:outline-none focus-visible:ring-2 focus-visible:ring-red-700">
+                        简
+                    </button>
+                    <button type="button" onclick="changeLanguage('tc')" id="btn-tc" class="px-4 py-2 text-sm font-medium bg-white text-gray-900 border-t border-b border-gray-200 hover:bg-gray-100 hover:text-red-700 focus:z-10 focus:outline-none focus-visible:ring-2 focus-visible:ring-red-700">
+                        繁
+                    </button>
+                    <button type="button" onclick="changeLanguage('en')" id="btn-en" class="px-4 py-2 text-sm font-medium bg-white text-gray-900 border border-gray-200 rounded-r-lg hover:bg-gray-100 hover:text-red-700 focus:z-10 focus:outline-none focus-visible:ring-2 focus-visible:ring-red-700">
+                        EN
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 转换区域 -->
+        <div class="grid grid-cols-1 md:grid-cols-7 gap-4 items-end mb-6">
+            
+            <!-- 输入部分 -->
+            <div class="md:col-span-3 space-y-3">
+                <div id="ui-input-label" class="text-xs text-gray-400 font-bold tracking-wider">输入</div>
+                
+                <div class="flex gap-2">
+                    <select id="sourceDynasty" onchange="handleSourceDynastyChange()" class="w-1/2">
+                        <!-- JS Populate -->
+                    </select>
+                    <select id="sourceUnit" class="w-1/2">
+                        <!-- JS Populate -->
+                    </select>
+                </div>
+                
+                <input type="number" id="inputValue" placeholder="1" value="1" class="text-lg font-mono">
+            </div>
+
+            <!-- 图标/分隔符 -->
+            <div class="md:col-span-1 flex justify-center py-2 md:py-0">
+                <span class="text-red-900 text-2xl">⇌</span>
+            </div>
+
+            <!-- 输出部分 -->
+            <div class="md:col-span-3 space-y-3">
+                <div id="ui-output-label" class="text-xs text-gray-400 font-bold tracking-wider">输出</div>
+                
+                <div class="flex gap-2">
+                    <select id="targetDynasty" onchange="handleTargetDynastyChange()" class="w-1/2">
+                        <!-- JS Populate -->
+                    </select>
+                    <select id="targetUnit" class="w-1/2">
+                        <!-- JS Populate -->
+                    </select>
+                </div>
+
+                <input type="text" id="outputValue" readonly placeholder="" class="text-lg font-mono bg-gray-50">
+            </div>
+        </div>
+
+        <!-- 按钮 -->
+        <button id="ui-btn-convert" onclick="calculate()" class="w-full btn-convert py-3 rounded text-lg font-bold tracking-widest mt-4 shadow-md">
+            开始换算
+        </button>
+
+        <!-- 说明信息 -->
+        <div id="infoBox" class="mt-6 p-4 bg-yellow-50 text-yellow-800 text-sm border border-yellow-200 rounded hidden">
+            <!-- 动态显示备注 -->
+        </div>
+        
+        <p id="ui-footer-note" class="mt-8 text-xs text-gray-400 text-center leading-relaxed">
+            *注：历代度量衡标准复杂，不同时期、不同地区皆有差异。本工具采用学术界公认的典型平均值。
+        </p>
+    </div>
+
+    <script>
+        // --- 国际化资源 ---
+        const UI_TEXT = {
+            sc: {
+                title: "历代度量衡",
+                subtitle: "古今尺寸 · 一键通晓",
+                length: "长度", volume: "容量", weight: "重量",
+                input: "输入", output: "输出",
+                convert: "开始换算",
+                footer: "注：历代度量衡标准复杂，不同时期、地区皆有差异。本工具采用学术界公认的典型平均值（主要参考吴承洛《中国度量衡史》）。/n© 2025 焉寻（李恒通）制作 (CC-BY 4.0)"
+            },
+            tc: {
+                title: "歷代度量衡",
+                subtitle: "古今尺寸 · 一鍵通曉",
+                length: "長度", volume: "容量", weight: "重量",
+                input: "輸入", output: "輸出",
+                convert: "開始換算",
+                footer: "註：歷代度量衡標準複雜，不同時期、地區皆有差異。本工具採用學術界公認的典型平均值（主要參考吳承洛《中國度量衡史》）。/n© 2025 焉寻（李恆通）製作 (CC-BY 4.0)"
+            },
+            en: {
+                title: "Chinese Dynastic Measures",
+                subtitle: "Historical Units Converter",
+                length: "Length", volume: "Volume", weight: "Weight",
+                input: "Input", output: "Output",
+                convert: "Convert",
+                footer: "*Note: Historical weights and measures varied by region and era. This tool uses standard academic average values.（Mainly references <em>History of Chinese Weights and Measures</em> by Wu Chengluo）/n© 2025 Yan Xun (Li Hengtong) (CC-BY 4.0)"
+            }
+        };
+
+        // --- 数据定义 ---
+        // 结构优化：支持多语言 name 和 desc
+        
+        const DATA = {
+            length: {
+                baseUnitName: { sc: '厘米', tc: '厘米', en: 'cm' },
+                dynasties: {
+                    modern: {
+                        name: { sc: "现代公制", tc: "現代公制", en: "Metric (Modern)" },
+                        units: { m: 100, cm: 1, mm: 0.1, km: 100000 }
+                    },
+                    shang: {
+                        name: { sc: "商朝", tc: "商朝", en: "Shang Dynasty" },
+                        desc: { 
+                            sc: "商尺较短，约16.95厘米。", 
+                            tc: "商尺較短，約16.95厘米。", 
+                            en: "The Shang 'chi' was short, approximately 16.95 cm." 
+                        },
+                        units: { chi: 16.95, cun: 1.695 } 
+                    },
+                    zhou: {
+                        name: { sc: "周/战国", tc: "周/戰國", en: "Zhou/Warring States" },
+                        desc: { 
+                            sc: "周尺约为23.1厘米，此时度量衡开始初步统一。", 
+                            tc: "周尺約為23.1厘米，此時度量衡開始初步統一。", 
+                            en: "The Zhou 'chi' was about 23.1 cm. Standardization began during this period." 
+                        },
+                        units: { chi: 23.1, cun: 2.31, zhang: 231 } 
+                    },
+                    han: {
+                        name: { sc: "秦/汉", tc: "秦/漢", en: "Qin/Han Dynasty" },
+                        desc: { 
+                            sc: "汉尺（约23.1cm）是中国历史上影响最深远的度量标准。1丈=10尺，1尺=10寸。", 
+                            tc: "漢尺（約23.1cm）是中國歷史上影響最深遠的度量標準。1丈=10尺，1尺=10寸。", 
+                            en: "The Han 'chi' (~23.1 cm) is the most influential standard in Chinese history." 
+                        },
+                        units: { zhang: 231, chi: 23.1, cun: 2.31, fen: 0.231 } 
+                    },
+                    tang: {
+                        name: { sc: "唐朝", tc: "唐朝", en: "Tang Dynasty" },
+                        desc: { 
+                            sc: "唐代分大小制。本工具采用常用的'大尺'（约30cm），用于日常交易。", 
+                            tc: "唐代分大小制。本工具採用常用的'大尺'（約30cm），用於日常交易。", 
+                            en: "Tang used 'small' and 'large' units. This tool uses the 'large chi' (~30 cm) common in trade." 
+                        },
+                        units: { zhang: 300, chi: 30, cun: 3, fen: 0.3 }
+                    },
+                    song: {
+                        name: { sc: "宋/元", tc: "宋/元", en: "Song/Yuan Dynasty" },
+                        desc: { 
+                            sc: "宋代尺度渐长，约31.2厘米。", 
+                            tc: "宋代尺度漸長，約31.2厘米。", 
+                            en: "The measure grew longer in Song, approximately 31.2 cm." 
+                        },
+                        units: { zhang: 312, chi: 31.2, cun: 3.12 }
+                    },
+                    ming: {
+                        name: { sc: "明/清", tc: "明/清", en: "Ming/Qing Dynasty" },
+                        desc: { 
+                            sc: "明清营造尺，约32厘米。1丈=10尺。", 
+                            tc: "明清營造尺，約32厘米。1丈=10尺。", 
+                            en: "Ming/Qing 'Carpenter Chi' was about 32 cm." 
+                        },
+                        units: { zhang: 320, chi: 32, cun: 3.2, fen: 0.32 }
+                    },
+                    market: {
+                        name: { sc: "现代市制", tc: "現代市制", en: "Market System (Shizhi)" },
+                        desc: { 
+                            sc: "1929年定市尺为1/3米。", 
+                            tc: "1929年定市尺為1/3米。", 
+                            en: "The modern 'Market Chi' was defined as 1/3 of a meter in 1929." 
+                        },
+                        units: { zhang: 333.33, chi: 33.33, cun: 3.33 }
+                    }
+                },
+                unitNames: {
+                    m: { sc: "米", tc: "米", en: "m" }, 
+                    cm: { sc: "厘米", tc: "厘米", en: "cm" }, 
+                    mm: { sc: "毫米", tc: "毫米", en: "mm" }, 
+                    km: { sc: "千米", tc: "千米", en: "km" },
+                    zhang: { sc: "丈", tc: "丈", en: "Zhang" }, 
+                    chi: { sc: "尺", tc: "尺", en: "Chi" }, 
+                    cun: { sc: "寸", tc: "寸", en: "Cun" }, 
+                    fen: { sc: "分", tc: "分", en: "Fen" }
+                }
+            },
+            volume: {
+                baseUnitName: { sc: '毫升', tc: '毫升', en: 'ml' },
+                dynasties: {
+                    modern: {
+                        name: { sc: "现代公制", tc: "現代公制", en: "Metric (Modern)" },
+                        units: { l: 1000, ml: 1 }
+                    },
+                    han: {
+                        name: { sc: "秦/汉", tc: "秦/漢", en: "Qin/Han Dynasty" },
+                        desc: { 
+                            sc: "汉代常用'小升'，1升约200毫升。1斛=10斗，1斗=10升，1升=10合。", 
+                            tc: "漢代常用'小升'，1升約200毫升。1斛=10斗，1斗=10升，1升=10合。", 
+                            en: "Han used a 'small Sheng', about 200 ml. 1 Hu = 10 Dou = 100 Sheng." 
+                        },
+                        units: { hu: 20000, dou: 2000, sheng: 200, ge: 20 }
+                    },
+                    tang: {
+                        name: { sc: "唐朝", tc: "唐朝", en: "Tang Dynasty" },
+                        desc: { 
+                            sc: "唐代容量大幅增加，大升约600毫升。", 
+                            tc: "唐代容量大幅增加，大升約600毫升。", 
+                            en: "Volume units increased significantly in Tang. The 'large Sheng' was ~600 ml." 
+                        },
+                        units: { hu: 60000, dou: 6000, sheng: 600, ge: 60 }
+                    },
+                    song: {
+                        name: { sc: "宋朝", tc: "宋朝", en: "Song Dynasty" },
+                        desc: { 
+                            sc: "宋升约为670毫升。", 
+                            tc: "宋升約為670毫升。", 
+                            en: "The Song Sheng was approximately 670 ml." 
+                        },
+                        units: { shi: 67000, dou: 6700, sheng: 670, ge: 67 }
+                    },
+                    ming: {
+                        name: { sc: "明/清", tc: "明/清", en: "Ming/Qing Dynasty" },
+                        desc: { 
+                            sc: "明清容量接近现代，1升约1000毫升。", 
+                            tc: "明清容量接近現代，1升約1000毫升。", 
+                            en: "Ming/Qing volume was close to modern metric, ~1000 ml per Sheng." 
+                        },
+                        units: { shi: 100000, dou: 10000, sheng: 1000, ge: 100 }
+                    },
+                    market: {
+                        name: { sc: "现代市制", tc: "現代市制", en: "Market System" },
+                        units: { sheng: 1000, ge: 100 }
+                    }
+                },
+                unitNames: {
+                    l: { sc: "公升", tc: "公升", en: "Liter" }, 
+                    ml: { sc: "毫升", tc: "毫升", en: "ml" },
+                    hu: { sc: "斛", tc: "斛", en: "Hu" }, 
+                    shi: { sc: "石", tc: "石", en: "Shi" }, 
+                    dou: { sc: "斗", tc: "斗", en: "Dou" }, 
+                    sheng: { sc: "升", tc: "升", en: "Sheng" }, 
+                    ge: { sc: "合", tc: "合", en: "Ge" }
+                }
+            },
+            weight: {
+                baseUnitName: { sc: '克', tc: '克', en: 'g' },
+                dynasties: {
+                    modern: {
+                        name: { sc: "现代公制", tc: "現代公制", en: "Metric (Modern)" },
+                        units: { kg: 1000, g: 1, mg: 0.001 }
+                    },
+                    han: {
+                        name: { sc: "秦/汉", tc: "秦/漢", en: "Qin/Han Dynasty" },
+                        desc: { 
+                            sc: "汉代1斤约250克。1石=120斤，1斤=16两，1两=24铢。", 
+                            tc: "漢代1斤約250克。1石=120斤，1斤=16兩，1兩=24銖。", 
+                            en: "Han Jin was ~250g. 1 Shi = 120 Jin, 1 Jin = 16 Liang." 
+                        },
+                        units: { shi: 30000, jin: 250, liang: 15.625, zhu: 0.65 }
+                    },
+                    tang: {
+                        name: { sc: "唐朝", tc: "唐朝", en: "Tang Dynasty" },
+                        desc: { 
+                            sc: "唐代1斤约660克。1斤=16两。", 
+                            tc: "唐代1斤約660克。1斤=16兩。", 
+                            en: "Tang Jin was ~660g. 1 Jin = 16 Liang." 
+                        },
+                        units: { jin: 660, liang: 41.25, qian: 4.125 }
+                    },
+                    song: {
+                        name: { sc: "宋朝", tc: "宋朝", en: "Song Dynasty" },
+                        desc: { 
+                            sc: "宋代1斤约640克。1斤=16两。", 
+                            tc: "宋代1斤約640克。1斤=16兩。", 
+                            en: "Song Jin was ~640g. 1 Jin = 16 Liang." 
+                        },
+                        units: { jin: 640, liang: 40, qian: 4 }
+                    },
+                    ming: {
+                        name: { sc: "明/清", tc: "明/清", en: "Ming/Qing Dynasty" },
+                        desc: { 
+                            sc: "明清1斤约595克。1斤=16两。此为旧制标准。", 
+                            tc: "明清1斤約595克。1斤=16兩。此為舊制標準。", 
+                            en: "Ming/Qing Jin was ~595g. 1 Jin = 16 Liang (Old Standard)." 
+                        },
+                        units: { jin: 595, liang: 37.2, qian: 3.72 }
+                    },
+                    market: {
+                        name: { sc: "现代市制", tc: "現代市制", en: "Market System" },
+                        desc: { 
+                            sc: "现代市制1斤=500克，1斤=10两。", 
+                            tc: "現代市制1斤=500克，1斤=10兩。", 
+                            en: "Modern Market Jin = 500g. 1 Jin = 10 Liang." 
+                        },
+                        units: { jin: 500, liang: 50, qian: 5 }
+                    }
+                },
+                unitNames: {
+                    kg: { sc: "千克", tc: "千克", en: "kg" }, 
+                    g: { sc: "克", tc: "克", en: "g" }, 
+                    mg: { sc: "毫克", tc: "毫克", en: "mg" },
+                    shi: { sc: "石", tc: "石", en: "Shi" }, 
+                    jin: { sc: "斤", tc: "斤", en: "Jin" }, 
+                    liang: { sc: "两", tc: "兩", en: "Liang" }, 
+                    zhu: { sc: "铢", tc: "銖", en: "Zhu" }, 
+                    qian: { sc: "钱", tc: "錢", en: "Qian" }
+                }
+            }
+        };
+
+        // --- 状态管理 ---
+        let currentCategory = 'length';
+        let currentLang = 'sc'; // 'sc', 'tc', 'en'
+
+        // --- 语言切换 ---
+        function changeLanguage(lang) {
+            currentLang = lang;
+            updateUI();
+            updateLanguageButtons();
+            
+            // 重新填充下拉框，保持当前选中值
+            const srcDynasty = document.getElementById('sourceDynasty').value;
+            const srcUnit = document.getElementById('sourceUnit').value;
+            const tgtDynasty = document.getElementById('targetDynasty').value;
+            const tgtUnit = document.getElementById('targetUnit').value;
+
+            populateSourceDynasties();
+            document.getElementById('sourceDynasty').value = srcDynasty;
+            
+            // 重置一下目标朝代列表以防逻辑变化，然后尝试恢复
+            populateTargetDynasties(srcDynasty);
+            document.getElementById('targetDynasty').value = tgtDynasty;
+
+            // 恢复单位
+            populateUnits('sourceUnit', srcDynasty);
+            document.getElementById('sourceUnit').value = srcUnit;
+            populateUnits('targetUnit', tgtDynasty);
+            document.getElementById('targetUnit').value = tgtUnit;
+
+            // 更新分类按钮文本
+            document.getElementById('btn-length').innerText = UI_TEXT[currentLang].length;
+            document.getElementById('btn-volume').innerText = UI_TEXT[currentLang].volume;
+            document.getElementById('btn-weight').innerText = UI_TEXT[currentLang].weight;
+
+            // 更新说明和结果
+            updateInfoBox(srcDynasty);
+            calculate();
+        }
+
+        function updateLanguageButtons() {
+            const buttons = ['sc', 'tc', 'en'];
+            buttons.forEach(btn => {
+                const button = document.getElementById(`btn-${btn}`);
+                if (currentLang === btn) {
+                    button.className = `px-4 py-2 text-sm font-medium bg-red-900 text-white border border-gray-200 focus:z-10 focus:outline-none focus-visible:ring-2 focus-visible:ring-red-700 ${btn === 'sc' ? 'rounded-l-lg border-r-0' : btn === 'tc' ? 'border-l-0 border-r-0' : 'rounded-r-lg border-l-0'}`;
+                } else {
+                    button.className = `px-4 py-2 text-sm font-medium bg-white text-gray-900 border-gray-200 hover:bg-gray-100 hover:text-red-700 focus:z-10 focus:outline-none focus-visible:ring-2 focus-visible:ring-red-700 ${btn === 'sc' ? 'rounded-l-lg border border-r-0' : btn === 'tc' ? 'border-t border-b border-r-0 border-l-0' : 'rounded-r-lg border border-l-0'}`;
+                }
+            });
+        }
+
+        function updateUI() {
+            const t = UI_TEXT[currentLang];
+            document.getElementById('ui-title').innerText = t.title;
+            document.getElementById('ui-subtitle').innerText = t.subtitle;
+            document.getElementById('ui-input-label').innerText = t.input;
+            document.getElementById('ui-output-label').innerText = t.output;
+            document.getElementById('ui-btn-convert').innerText = t.convert;
+            // 处理footer的换行和斜体格式
+            const footerHTML = t.footer.replace(/\/n/g, '<br>');
+            document.getElementById('ui-footer-note').innerHTML = footerHTML;
+        }
+
+        // --- 核心逻辑 ---
+        
+        function setCategory(cat) {
+            currentCategory = cat;
+            
+            // 更新按钮样式
+            document.getElementById('btn-length').className = `px-6 py-2 text-sm font-medium rounded-l-lg focus:z-10 focus:outline-none focus-visible:ring-2 focus-visible:ring-red-700 ${cat === 'length' ? 'bg-red-900 text-white' : 'bg-white text-gray-900 border border-gray-200 hover:bg-gray-100'}`;
+            document.getElementById('btn-volume').className = `px-6 py-2 text-sm font-medium focus:z-10 focus:outline-none focus-visible:ring-2 focus-visible:ring-red-700 border-t border-b ${cat === 'volume' ? 'bg-red-900 text-white border-red-900' : 'bg-white text-gray-900 border-gray-200 hover:bg-gray-100'}`;
+            document.getElementById('btn-weight').className = `px-6 py-2 text-sm font-medium rounded-r-lg focus:z-10 focus:outline-none focus-visible:ring-2 focus-visible:ring-red-700 border ${cat === 'weight' ? 'bg-red-900 text-white border-red-900' : 'bg-white text-gray-900 border-gray-200 hover:bg-gray-100'}`;
+
+            populateSourceDynasties();
+            handleSourceDynastyChange(); 
+        }
+
+        function populateSourceDynasties() {
+            const select = document.getElementById('sourceDynasty');
+            select.innerHTML = '';
+            
+            const dynasties = DATA[currentCategory].dynasties;
+            for (const key in dynasties) {
+                const option = document.createElement('option');
+                option.value = key;
+                option.text = dynasties[key].name[currentLang];
+                select.appendChild(option);
+            }
+        }
+
+        function handleSourceDynastyChange() {
+            const srcDynastyKey = document.getElementById('sourceDynasty').value;
+            populateUnits('sourceUnit', srcDynastyKey);
+            populateTargetDynasties(srcDynastyKey);
+            handleTargetDynastyChange();
+            updateInfoBox(srcDynastyKey);
+        }
+
+        function populateTargetDynasties(srcKey) {
+            const select = document.getElementById('targetDynasty');
+            const previousValue = select.value;
+            select.innerHTML = '';
+
+            const dynasties = DATA[currentCategory].dynasties;
+            let allowedKeys = [];
+            if (srcKey === 'modern') {
+                allowedKeys = Object.keys(dynasties);
+            } else {
+                allowedKeys = [srcKey, 'modern'];
+            }
+
+            for (const key of allowedKeys) {
+                const option = document.createElement('option');
+                option.value = key;
+                option.text = dynasties[key].name[currentLang];
+                select.appendChild(option);
+            }
+
+            if (allowedKeys.includes(previousValue)) {
+                select.value = previousValue;
+            } else {
+                select.value = 'modern';
+            }
+        }
+
+        function handleTargetDynastyChange() {
+            const tgtDynastyKey = document.getElementById('targetDynasty').value;
+            populateUnits('targetUnit', tgtDynastyKey);
+        }
+
+        function populateUnits(elementId, dynastyKey) {
+            const select = document.getElementById(elementId);
+            const previousValue = select.value;
+            select.innerHTML = '';
+
+            const unitData = DATA[currentCategory].dynasties[dynastyKey].units;
+            const unitNames = DATA[currentCategory].unitNames;
+
+            for (const key in unitData) {
+                const option = document.createElement('option');
+                option.value = key;
+                // 获取当前语言的单位名称，如果有定义则使用，否则fallback到key
+                const nameObj = unitNames[key];
+                option.text = nameObj ? nameObj[currentLang] : key;
+                select.appendChild(option);
+            }
+            
+            if (unitData.hasOwnProperty(previousValue)) {
+                select.value = previousValue;
+            }
+        }
+
+        function updateInfoBox(dynastyKey) {
+            const infoBox = document.getElementById('infoBox');
+            const descObj = DATA[currentCategory].dynasties[dynastyKey].desc;
+            
+            if (descObj && descObj[currentLang]) {
+                const title = DATA[currentCategory].dynasties[dynastyKey].name[currentLang];
+                infoBox.innerHTML = `<strong>${title}：</strong>${descObj[currentLang]}`;
+                infoBox.classList.remove('hidden');
+            } else {
+                infoBox.classList.add('hidden');
+            }
+        }
+
+        function calculate() {
+            const val = parseFloat(document.getElementById('inputValue').value);
+            if (isNaN(val)) return;
+
+            const srcDynasty = document.getElementById('sourceDynasty').value;
+            const srcUnit = document.getElementById('sourceUnit').value;
+            const tgtDynasty = document.getElementById('targetDynasty').value;
+            const tgtUnit = document.getElementById('targetUnit').value;
+
+            const catData = DATA[currentCategory];
+            const srcRatio = catData.dynasties[srcDynasty].units[srcUnit];
+            const tgtRatio = catData.dynasties[tgtDynasty].units[tgtUnit];
+
+            const baseValue = val * srcRatio;
+            const finalValue = baseValue / tgtRatio;
+
+            let displayVal = parseFloat(finalValue.toPrecision(6));
+            if (displayVal.toString().length > 10) {
+                 displayVal = finalValue.toFixed(4);
+            }
+
+            // 获取单位名称后缀
+            const unitNameObj = catData.unitNames[tgtUnit];
+            const unitSuffix = unitNameObj ? unitNameObj[currentLang] : tgtUnit;
+
+            document.getElementById('outputValue').value = `${displayVal} ${unitSuffix}`;
+        }
+
+        // 初始化
+        setCategory('length');
+        changeLanguage('sc'); // 确保初始文本正确
+
+    </script>
+</body>
+</html>
