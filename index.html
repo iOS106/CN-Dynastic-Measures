@@ -7,7 +7,7 @@
     <!-- 引入 Tailwind CSS 进行快速样式构建 -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- 引入 Google Fonts Noto Serif SC 营造古风 -->
-    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.font.im/css2?family=Noto+Serif+SC:wght@400;700&display=swap" rel="stylesheet">
     
     <style>
         body {
@@ -80,22 +80,9 @@
         <p id="ui-subtitle" class="text-center text-gray-500 text-sm mb-8">古今尺寸 · 一键通晓</p>
 
         <!-- 顶部控制栏：分类 + 语言 -->
-        <div class="mb-8 flex flex-col md:flex-row justify-between items-center gap-4">
-            <!-- 分类按钮 -->
-            <div class="inline-flex rounded-md shadow-sm" role="group">
-                <button type="button" onclick="setCategory('length')" id="btn-length" class="px-6 py-2 text-sm font-medium bg-red-900 text-white border border-gray-200 rounded-l-lg hover:bg-red-800 focus:z-10 focus:outline-none focus-visible:ring-2 focus-visible:ring-red-700">
-                    长度
-                </button>
-                <button type="button" onclick="setCategory('volume')" id="btn-volume" class="px-6 py-2 text-sm font-medium bg-white text-gray-900 border-t border-b border-gray-200 hover:bg-gray-100 hover:text-red-700 focus:z-10 focus:outline-none focus-visible:ring-2 focus-visible:ring-red-700">
-                    容量
-                </button>
-                <button type="button" onclick="setCategory('weight')" id="btn-weight" class="px-6 py-2 text-sm font-medium bg-white text-gray-900 border border-gray-200 rounded-r-lg hover:bg-gray-100 hover:text-red-700 focus:z-10 focus:outline-none focus-visible:ring-2 focus-visible:ring-red-700">
-                    重量
-                </button>
-            </div>
-
+        <div class="mb-8 flex flex-col md:flex-row items-center justify-between gap-4">
             <!-- 语言选择 -->
-            <div class="w-full md:w-auto">
+            <div class="order-1 md:order-2 w-full md:w-auto flex justify-center md:justify-end">
                 <div class="inline-flex rounded-md shadow-sm" role="group">
                     <button type="button" onclick="changeLanguage('sc')" id="btn-sc" class="px-4 py-2 text-sm font-medium bg-red-900 text-white border border-gray-200 rounded-l-lg hover:bg-red-800 focus:z-10 focus:outline-none focus-visible:ring-2 focus-visible:ring-red-700">
                         简
@@ -105,6 +92,21 @@
                     </button>
                     <button type="button" onclick="changeLanguage('en')" id="btn-en" class="px-4 py-2 text-sm font-medium bg-white text-gray-900 border border-gray-200 rounded-r-lg hover:bg-gray-100 hover:text-red-700 focus:z-10 focus:outline-none focus-visible:ring-2 focus-visible:ring-red-700">
                         EN
+                    </button>
+                </div>
+            </div>
+
+            <!-- 分类按钮 -->
+            <div class="order-2 md:order-1 flex justify-center md:justify-start">
+                <div class="inline-flex rounded-md shadow-sm" role="group">
+                    <button type="button" onclick="setCategory('length')" id="btn-length" class="px-6 py-2 text-sm font-medium bg-red-900 text-white border border-gray-200 rounded-l-lg hover:bg-red-800 focus:z-10 focus:outline-none focus-visible:ring-2 focus-visible:ring-red-700">
+                        长度
+                    </button>
+                    <button type="button" onclick="setCategory('volume')" id="btn-volume" class="px-6 py-2 text-sm font-medium bg-white text-gray-900 border-t border-b border-gray-200 hover:bg-gray-100 hover:text-red-700 focus:z-10 focus:outline-none focus-visible:ring-2 focus-visible:ring-red-700">
+                        容量
+                    </button>
+                    <button type="button" onclick="setCategory('weight')" id="btn-weight" class="px-6 py-2 text-sm font-medium bg-white text-gray-900 border border-gray-200 rounded-r-lg hover:bg-gray-100 hover:text-red-700 focus:z-10 focus:outline-none focus-visible:ring-2 focus-visible:ring-red-700">
+                        重量
                     </button>
                 </div>
             </div>
@@ -118,15 +120,15 @@
                 <div id="ui-input-label" class="text-xs text-gray-400 font-bold tracking-wider">输入</div>
                 
                 <div class="flex gap-2">
-                    <select id="sourceDynasty" onchange="handleSourceDynastyChange()" class="w-1/2">
+                    <select id="sourceDynasty" onchange="handleSourceDynastyChange(); calculate()" class="w-1/2">
                         <!-- JS Populate -->
                     </select>
-                    <select id="sourceUnit" class="w-1/2">
+                    <select id="sourceUnit" onchange="calculate()" class="w-1/2">
                         <!-- JS Populate -->
                     </select>
                 </div>
                 
-                <input type="number" id="inputValue" placeholder="1" value="1" class="text-lg font-mono">
+                <input type="number" id="inputValue" placeholder="1" value="1" oninput="calculate()" class="text-lg font-mono">
             </div>
 
             <!-- 图标/分隔符 -->
@@ -139,10 +141,10 @@
                 <div id="ui-output-label" class="text-xs text-gray-400 font-bold tracking-wider">输出</div>
                 
                 <div class="flex gap-2">
-                    <select id="targetDynasty" onchange="handleTargetDynastyChange()" class="w-1/2">
+                    <select id="targetDynasty" onchange="handleTargetDynastyChange(); calculate()" class="w-1/2">
                         <!-- JS Populate -->
                     </select>
-                    <select id="targetUnit" class="w-1/2">
+                    <select id="targetUnit" onchange="calculate()" class="w-1/2">
                         <!-- JS Populate -->
                     </select>
                 </div>
@@ -175,7 +177,7 @@
                 length: "长度", volume: "容量", weight: "重量",
                 input: "输入", output: "输出",
                 convert: "开始换算",
-                footer: "注：历代度量衡标准复杂，不同时期、地区皆有差异。本工具采用学术界公认的典型平均值（主要参考吴承洛《中国度量衡史》）。/n© 2025 焉寻（李恒通）制作 (CC-BY 4.0)"
+                footer: "注：历代度量衡标准复杂，不同时期、地区皆有差异。本工具采用学术界公认的典型平均值（主要参考吴承洛《中国度量衡史》）。/n<u><a href=\"https://github.com/iOS106/CN-Dynastic-Measures\">Github</a></u> 采用Apache 2.0协议 © 2025 焉寻（李恒通）"
             },
             tc: {
                 title: "歷代度量衡",
@@ -183,7 +185,7 @@
                 length: "長度", volume: "容量", weight: "重量",
                 input: "輸入", output: "輸出",
                 convert: "開始換算",
-                footer: "註：歷代度量衡標準複雜，不同時期、地區皆有差異。本工具採用學術界公認的典型平均值（主要參考吳承洛《中國度量衡史》）。/n© 2025 焉寻（李恆通）製作 (CC-BY 4.0)"
+                footer: "註：歷代度量衡標準複雜，不同時期、地區皆有差異。本工具採用學術界公認的典型平均值（主要參考吳承洛《中國度量衡史》）。/n<u><a href=\"https://github.com/iOS106/CN-Dynastic-Measures\">Github</a></u> 採用Apache 2.0協議 © 2025 焉寻（李恆通）"
             },
             en: {
                 title: "Chinese Dynastic Measures",
@@ -191,7 +193,7 @@
                 length: "Length", volume: "Volume", weight: "Weight",
                 input: "Input", output: "Output",
                 convert: "Convert",
-                footer: "*Note: Historical weights and measures varied by region and era. This tool uses standard academic average values.（Mainly references <em>History of Chinese Weights and Measures</em> by Wu Chengluo）/n© 2025 Yan Xun (Li Hengtong) (CC-BY 4.0)"
+                footer: "*Note: Historical weights and measures varied by region and era. This tool uses standard academic average values.（Mainly references <em>History of Chinese Weights and Measures</em> by Wu Chengluo）/n<u><a href=\"https://github.com/iOS106/CN-Dynastic-Measures\">Github</a></u> License: Apache 2.0 © 2025 Yan Xun (Li Hengtong)"
             }
         };
 
