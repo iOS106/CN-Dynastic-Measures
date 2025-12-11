@@ -177,7 +177,7 @@
                 length: "长度", volume: "容量", weight: "重量",
                 input: "输入", output: "输出",
                 convert: "开始换算",
-                footer: "注：历代度量衡标准复杂，不同时期、地区皆有差异。本工具采用学术界公认的典型平均值（主要参考吴承洛《中国度量衡史》）。/n<u><a href=\"https://github.com/iOS106/CN-Dynastic-Measures\">Github</a></u> 采用Apache 2.0协议 © 2025 焉寻（李恒通）"
+                footer: "注：历代度量衡标准复杂，不同时期、地区皆有差异。本工具采用学术界公认的典型平均值（主要参考丘光明《中国古代计量史》）。/n<u><a href=\"https://github.com/iOS106/CN-Dynastic-Measures\">Github</a></u> 采用Apache 2.0协议 © 2025 焉寻（李恒通）"
             },
             tc: {
                 title: "歷代度量衡",
@@ -185,7 +185,7 @@
                 length: "長度", volume: "容量", weight: "重量",
                 input: "輸入", output: "輸出",
                 convert: "開始換算",
-                footer: "註：歷代度量衡標準複雜，不同時期、地區皆有差異。本工具採用學術界公認的典型平均值（主要參考吳承洛《中國度量衡史》）。/n<u><a href=\"https://github.com/iOS106/CN-Dynastic-Measures\">Github</a></u> 採用Apache 2.0協議 © 2025 焉寻（李恆通）"
+                footer: "註：歷代度量衡標準複雜，不同時期、地區皆有差異。本工具採用學術界公認的典型平均值（主要參考丘光明《中國古代计量史》）。/n<u><a href=\"https://github.com/iOS106/CN-Dynastic-Measures\">Github</a></u> 採用Apache 2.0協議 © 2025 焉寻（李恆通）"
             },
             en: {
                 title: "Chinese Dynastic Measures",
@@ -193,7 +193,7 @@
                 length: "Length", volume: "Volume", weight: "Weight",
                 input: "Input", output: "Output",
                 convert: "Convert",
-                footer: "*Note: Historical weights and measures varied by region and era. This tool uses standard academic average values.（Mainly references <em>History of Chinese Weights and Measures</em> by Wu Chengluo）/n<u><a href=\"https://github.com/iOS106/CN-Dynastic-Measures\">Github</a></u> License: Apache 2.0 © 2025 Yan Xun (Li Hengtong)"
+                footer: "*Note: Historical weights and measures varied by region and era. This tool uses standard academic average values.（Mainly references <em>The History of Ancient Chinese Measures and Weights</em> by Qiu Guangming）/n<u><a href=\"https://github.com/iOS106/CN-Dynastic-Measures\">Github</a></u> License: Apache 2.0 © 2025 Yan Xun (Li Hengtong)"
             }
         };
 
@@ -206,16 +206,16 @@
                 dynasties: {
                     modern: {
                         name: { sc: "现代公制", tc: "現代公制", en: "Metric (Modern)" },
-                        units: { m: 100, cm: 1, mm: 0.1, km: 100000 }
+                        units: { m: 100, dm: 10, cm: 1, mm: 0.1, km: 100000 }
                     },
                     shang: {
                         name: { sc: "商朝", tc: "商朝", en: "Shang Dynasty" },
                         desc: { 
-                            sc: "商尺较短，约16.95厘米。", 
-                            tc: "商尺較短，約16.95厘米。", 
-                            en: "The Shang 'chi' was short, approximately 16.95 cm." 
+                            sc: "商尺较短，约16厘米。", 
+                            tc: "商尺較短，約16厘米。", 
+                            en: "The Shang 'chi' was short, approximately 16 cm." 
                         },
-                        units: { chi: 16.95, cun: 1.695 } 
+                        units: { chi: 16, cun: 1.6, fen: 0.16 } 
                     },
                     zhou: {
                         name: { sc: "周/战国", tc: "周/戰國", en: "Zhou/Warring States" },
@@ -229,29 +229,38 @@
                     han: {
                         name: { sc: "秦/汉", tc: "秦/漢", en: "Qin/Han Dynasty" },
                         desc: { 
-                            sc: "汉尺（约23.1cm）是中国历史上影响最深远的度量标准。1丈=10尺，1尺=10寸。", 
-                            tc: "漢尺（約23.1cm）是中國歷史上影響最深遠的度量標準。1丈=10尺，1尺=10寸。", 
+                            sc: "汉尺（约23.1cm）是中国历史上影响最深远的度量标准。十分为寸，十寸为尺，十尺为丈，十丈为引。", 
+                            tc: "漢尺（約23.1cm）是中國歷史上影響最深遠的度量標準。十分為寸，十寸為尺，十尺為丈，十丈為引。", 
                             en: "The Han 'chi' (~23.1 cm) is the most influential standard in Chinese history." 
                         },
-                        units: { zhang: 231, chi: 23.1, cun: 2.31, fen: 0.231 } 
+                        units: { yin: 2310, zhang: 231, chi: 23.1, cun: 2.31, fen: 0.231 } 
                     },
                     tang: {
                         name: { sc: "唐朝", tc: "唐朝", en: "Tang Dynasty" },
                         desc: { 
-                            sc: "唐代分大小制。本工具采用常用的'大尺'（约30cm），用于日常交易。", 
-                            tc: "唐代分大小制。本工具採用常用的'大尺'（約30cm），用於日常交易。", 
-                            en: "Tang used 'small' and 'large' units. This tool uses the 'large chi' (~30 cm) common in trade." 
+                            sc: "唐代分大小制。本工具采用常用的'大尺'（约30.3cm），用于日常交易。", 
+                            tc: "唐代分大小制。本工具採用常用的'大尺'（約30.3cm），用於日常交易。", 
+                            en: "Tang used 'small' and 'large' units. This tool uses the 'large chi' (~30.3 cm) common in trade." 
                         },
-                        units: { zhang: 300, chi: 30, cun: 3, fen: 0.3 }
+                        units: { zhang: 303, chi: 30.3, cun: 3.03, fen: 0.303 }
                     },
                     song: {
-                        name: { sc: "宋/元", tc: "宋/元", en: "Song/Yuan Dynasty" },
+                        name: { sc: "宋朝", tc: "宋朝", en: "Song Dynasty" },
                         desc: { 
-                            sc: "宋代尺度渐长，约31.2厘米。", 
-                            tc: "宋代尺度漸長，約31.2厘米。", 
-                            en: "The measure grew longer in Song, approximately 31.2 cm." 
+                            sc: "宋代尺度渐长，约31.4厘米。", 
+                            tc: "宋代尺度漸長，約31.4厘米。", 
+                            en: "The measure grew longer in Song, approximately 31.4 cm." 
                         },
-                        units: { zhang: 312, chi: 31.2, cun: 3.12 }
+                        units: { zhang: 314, chi: 31.4, cun: 3.14, fen: 0.314 }
+                    },
+                    yuan: {
+                        name: { sc: "元朝", tc: "元朝", en: "Yuan Dynasty" },
+                        desc: { 
+                            sc: "元朝尺度渐长，约35厘米。", 
+                            tc: "元朝尺度漸長，約35厘米。", 
+                            en: "The measure grew longer in Yuan, approximately 35 cm." 
+                        },
+                        units: { zhang: 350, chi: 35, cun: 3.5, fen: 0.35 }
                     },
                     ming: {
                         name: { sc: "明/清", tc: "明/清", en: "Ming/Qing Dynasty" },
@@ -269,14 +278,16 @@
                             tc: "1929年定市尺為1/3米。", 
                             en: "The modern 'Market Chi' was defined as 1/3 of a meter in 1929." 
                         },
-                        units: { zhang: 333.33, chi: 33.33, cun: 3.33 }
+                        units: { zhang: 333.33, chi: 33.33, cun: 3.333, fen: 0.3333 }
                     }
                 },
                 unitNames: {
                     m: { sc: "米", tc: "米", en: "m" }, 
+                    dm: { sc: "分米", tc: "分米", en: "dm" },
                     cm: { sc: "厘米", tc: "厘米", en: "cm" }, 
                     mm: { sc: "毫米", tc: "毫米", en: "mm" }, 
                     km: { sc: "千米", tc: "千米", en: "km" },
+                    yin: { sc: "引", tc: "引", en: "Yin" },
                     zhang: { sc: "丈", tc: "丈", en: "Zhang" }, 
                     chi: { sc: "尺", tc: "尺", en: "Chi" }, 
                     cun: { sc: "寸", tc: "寸", en: "Cun" }, 
@@ -293,17 +304,17 @@
                     han: {
                         name: { sc: "秦/汉", tc: "秦/漢", en: "Qin/Han Dynasty" },
                         desc: { 
-                            sc: "汉代常用'小升'，1升约200毫升。1斛=10斗，1斗=10升，1升=10合。", 
-                            tc: "漢代常用'小升'，1升約200毫升。1斛=10斗，1斗=10升，1升=10合。", 
+                            sc: "汉代1升约200毫升。十龠为合，十合为升，十升为斗，十斗为斛。", 
+                            tc: "漢代1升約200毫升。十龠為合，十合為升，十升為斗，十斗為斛。", 
                             en: "Han used a 'small Sheng', about 200 ml. 1 Hu = 10 Dou = 100 Sheng." 
                         },
-                        units: { hu: 20000, dou: 2000, sheng: 200, ge: 20 }
+                        units: { hu: 20000, dou: 2000, sheng: 200, ge: 20, yue: 2 }
                     },
                     tang: {
                         name: { sc: "唐朝", tc: "唐朝", en: "Tang Dynasty" },
                         desc: { 
-                            sc: "唐代容量大幅增加，大升约600毫升。", 
-                            tc: "唐代容量大幅增加，大升約600毫升。", 
+                            sc: "唐代保留汉制，但生产生活中惯用北朝、隋传下的“大制”，一大升合三小升，约600毫升。", 
+                            tc: "唐代保留漢制，但生產生活中常用北朝、隋傳下的“大制”，一大升合三小升，約600毫升。", 
                             en: "Volume units increased significantly in Tang. The 'large Sheng' was ~600 ml." 
                         },
                         units: { hu: 60000, dou: 6000, sheng: 600, ge: 60 }
@@ -311,24 +322,33 @@
                     song: {
                         name: { sc: "宋朝", tc: "宋朝", en: "Song Dynasty" },
                         desc: { 
-                            sc: "宋升约为670毫升。", 
-                            tc: "宋升約為670毫升。", 
-                            en: "The Song Sheng was approximately 670 ml." 
+                            sc: "宋升约为702毫升。天圣四年改五斗为一斛，二斛为一石。", 
+                            tc: "宋升約為702毫升。天聖四年改五斗為一斛，二斛為一石。", 
+                            en: "The Song Sheng was approximately 702 ml." 
                         },
-                        units: { shi: 67000, dou: 6700, sheng: 670, ge: 67 }
+                        units: { shi: 70200, hu: 35100, dou: 7020, sheng: 702, ge: 70 }
+                    },
+                    yuan: {
+                        name: { sc: "元朝", tc: "元朝", en: "Yuan Dynasty" },
+                        desc: { 
+                            sc: "元升接近现代，约为1003毫升。", 
+                            tc: "元升接近現代，約為1003毫升。", 
+                            en: "The Yuan Sheng was approximately 1003 ml." 
+                        },
+                        units: { shi: 100300, hu: 50150, dou: 10030, sheng: 1003, ge: 100 }
                     },
                     ming: {
                         name: { sc: "明/清", tc: "明/清", en: "Ming/Qing Dynasty" },
                         desc: { 
-                            sc: "明清容量接近现代，1升约1000毫升。", 
-                            tc: "明清容量接近現代，1升約1000毫升。", 
-                            en: "Ming/Qing volume was close to modern metric, ~1000 ml per Sheng." 
+                            sc: "明清1升约1035毫升。", 
+                            tc: "明清1升約1035毫升。", 
+                            en: "Ming/Qing volume was ~1035 ml per Sheng." 
                         },
-                        units: { shi: 100000, dou: 10000, sheng: 1000, ge: 100 }
+                        units: { shi: 103500, hu: 51750, dou: 10350, sheng: 1035, ge: 103.5 }
                     },
                     market: {
                         name: { sc: "现代市制", tc: "現代市制", en: "Market System" },
-                        units: { sheng: 1000, ge: 100 }
+                        units: { shi: 100000, dou: 10000, sheng: 1000, ge: 100 }
                     }
                 },
                 unitNames: {
@@ -338,7 +358,8 @@
                     shi: { sc: "石", tc: "石", en: "Shi" }, 
                     dou: { sc: "斗", tc: "斗", en: "Dou" }, 
                     sheng: { sc: "升", tc: "升", en: "Sheng" }, 
-                    ge: { sc: "合", tc: "合", en: "Ge" }
+                    ge: { sc: "合", tc: "合", en: "Ge" },
+                    yue: { sc: "龠", tc: "龠", en: "Yue" }
                 }
             },
             weight: {
@@ -349,46 +370,55 @@
                         units: { kg: 1000, g: 1, mg: 0.001 }
                     },
                     han: {
-                        name: { sc: "秦/汉", tc: "秦/漢", en: "Qin/Han Dynasty" },
+                        name: { sc: "秦/西汉", tc: "秦/西漢", en: "Qin/Western Han Dynasty" },
                         desc: { 
-                            sc: "汉代1斤约250克。1石=120斤，1斤=16两，1两=24铢。", 
-                            tc: "漢代1斤約250克。1石=120斤，1斤=16兩，1兩=24銖。", 
-                            en: "Han Jin was ~250g. 1 Shi = 120 Jin, 1 Jin = 16 Liang." 
+                            sc: "西汉1斤约250克。1石=120斤，1斤=16两，1两=24铢。", 
+                            tc: "西漢1斤約250克。1石=120斤，1斤=16兩，1兩=24銖。", 
+                            en: "Western Han Jin was ~250g. 1 Shi = 120 Jin, 1 Jin = 16 Liang." 
                         },
-                        units: { shi: 30000, jin: 250, liang: 15.625, zhu: 0.65 }
+                        units: { shi: 30000, jun: 7500, jin: 250, liang: 15.625, zhu: 0.65, lei: 0.065, shu: 0.0065 }
+                    },
+                    dhan: {
+                        name: { sc: "东汉", tc: "東漢", en: "Eastern Han Dynasty" },
+                        desc: { 
+                            sc: "东汉1斤约220克。1石=120斤，1斤=16两，1两=24铢。", 
+                            tc: "東漢1斤約220克。1石=120斤，1斤=16兩，1兩=24銖。", 
+                            en: "Eastern Han Jin was ~220g. 1 Shi = 120 Jin, 1 Jin = 16 Liang." 
+                        },
+                        units: { shi: 26400, jun: 6600, jin: 220, liang: 13.75, zhu: 0.573, lei: 0.0573, shu: 0.00573 }
                     },
                     tang: {
                         name: { sc: "唐朝", tc: "唐朝", en: "Tang Dynasty" },
                         desc: { 
-                            sc: "唐代1斤约660克。1斤=16两。", 
-                            tc: "唐代1斤約660克。1斤=16兩。", 
-                            en: "Tang Jin was ~660g. 1 Jin = 16 Liang." 
+                            sc: "唐代保留汉制，但生产生活中惯用北朝、隋传下的“大制”，一大斤合三小斤，约660克。出现了“钱”，十钱为两，便于计算。", 
+                            tc: "唐代保留漢制，但生產生活中常用北朝、隋傳下的“大制”，一大斤合三小斤，約660克。出現了“錢”，十錢為兩，便于計算。", 
+                            en: "Tang Jin was ~660g. 1 Jin = 16 Liang. 1 Liang = 10 Qian." 
                         },
-                        units: { jin: 660, liang: 41.25, qian: 4.125 }
+                        units: { shi: 79200, jin: 660, liang: 41.25, qian: 4.125, zhu: 1.72, lei: 0.172 }
                     },
                     song: {
-                        name: { sc: "宋朝", tc: "宋朝", en: "Song Dynasty" },
+                        name: { sc: "宋/元", tc: "宋/元", en: "Song/Yuan Dynasty" },
                         desc: { 
-                            sc: "宋代1斤约640克。1斤=16两。", 
-                            tc: "宋代1斤約640克。1斤=16兩。", 
-                            en: "Song Jin was ~640g. 1 Jin = 16 Liang." 
+                            sc: "宋元1斤约640克。1斤=16两。两以下有钱、分、厘、毫，皆采用十进制。", 
+                            tc: "宋元1斤約640克。1斤=16兩。兩以下有錢、分、厘、毫，皆採用十進制。", 
+                            en: "Song/Yuan Jin was ~640g. 1 Jin = 16 Liang." 
                         },
-                        units: { jin: 640, liang: 40, qian: 4 }
+                        units: { shi: 76800, jin: 640, liang: 40, qian: 4, fen: 0.4, li: 0.04, hao: 0.004 }
                     },
                     ming: {
                         name: { sc: "明/清", tc: "明/清", en: "Ming/Qing Dynasty" },
                         desc: { 
-                            sc: "明清1斤约595克。1斤=16两。此为旧制标准。", 
-                            tc: "明清1斤約595克。1斤=16兩。此為舊制標準。", 
-                            en: "Ming/Qing Jin was ~595g. 1 Jin = 16 Liang (Old Standard)." 
+                            sc: "明清1斤约596.8克。1斤=16两。", 
+                            tc: "明清1斤約596.8克。1斤=16兩。", 
+                            en: "Ming/Qing Jin was ~596.8g. 1 Jin = 16 Liang." 
                         },
-                        units: { jin: 595, liang: 37.2, qian: 3.72 }
+                        units: { shi: 71616, jin: 596.8, liang: 37.3, qian: 3.73, fen: 0.373, li: 0.0373, hao: 0.00373 }
                     },
                     market: {
                         name: { sc: "现代市制", tc: "現代市制", en: "Market System" },
                         desc: { 
-                            sc: "现代市制1斤=500克，1斤=10两。", 
-                            tc: "現代市制1斤=500克，1斤=10兩。", 
+                            sc: "现代市制1斤=500克，1930年实行。1959年大陆改1斤为10两，至此度量衡全部采用十进制。1990年大陆废止市制。", 
+                            tc: "現代市制1斤=500克，1930年實行。大陸1959年改1斤為10兩，至此度量衡全部採用十進制。1990年大陸廢止市制。", 
                             en: "Modern Market Jin = 500g. 1 Jin = 10 Liang." 
                         },
                         units: { jin: 500, liang: 50, qian: 5 }
@@ -399,10 +429,16 @@
                     g: { sc: "克", tc: "克", en: "g" }, 
                     mg: { sc: "毫克", tc: "毫克", en: "mg" },
                     shi: { sc: "石", tc: "石", en: "Shi" }, 
+                    jun: { sc: "钧", tc: "鈞", en: "Jun" }, 
                     jin: { sc: "斤", tc: "斤", en: "Jin" }, 
                     liang: { sc: "两", tc: "兩", en: "Liang" }, 
                     zhu: { sc: "铢", tc: "銖", en: "Zhu" }, 
-                    qian: { sc: "钱", tc: "錢", en: "Qian" }
+                    lei: { sc: "累", tc: "累", en: "Lei" }, 
+                    shu: { sc: "黍", tc: "黍", en: "Shu" }, 
+                    qian: { sc: "钱", tc: "錢", en: "Qian" },
+                    fen: { sc: "分", tc: "分", en: "Fen" },
+                    li: { sc: "厘", tc: "厘", en: "Li" },
+                    hao: { sc: "毫", tc: "毫", en: "Hao" }
                 }
             }
         };
